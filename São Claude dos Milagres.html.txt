@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Milagres Collection — Curadoria de Pousadas de Luxo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bone: #f4efe6;
+    --sand: #e8dfd0;
+    --ink: #1a1612;
+    --ink-soft: #3d332a;
+    --clay: #a8563a;
+    --sea: #2d4a47;
+    --gold: #b8924a;
+    --mist: rgba(26, 22, 18, 0.06);
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+font-family: ‘Inter’, sans-serif;
+background: var(–bone);
+color: var(–ink);
+font-weight: 300;
+line-height: 1.6;
+overflow-x: hidden;
+}
+
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image:
+radial-gradient(circle at 20% 10%, rgba(184, 146, 74, 0.08), transparent 40%),
+radial-gradient(circle at 80% 80%, rgba(168, 86, 58, 0.06), transparent 50%);
+pointer-events: none;
+z-index: 0;
+}
+
+body::after {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image: url(“data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>”);
+pointer-events: none;
+z-index: 1;
+opacity: 0.5;
+}
+
+.container { position: relative; z-index: 2; }
+
+/* Top Bar */
+.topbar {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 1.5rem 3rem;
+border-bottom: 1px solid var(–mist);
+font-size: 0.75rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–ink-soft);
+}
+
+.topbar .mark {
+font-family: ‘Fraunces’, serif;
+font-style: italic;
+font-weight: 400;
+text-transform: none;
+letter-spacing: 0;
+font-size: 1rem;
+color: var(–ink);
+}
+
+.topbar .mark span { color: var(–clay); }
+
+.topbar nav { display: flex; gap: 2.5rem; }
+
+/* Hero */
+.hero {
+padding: 5rem 3rem 4rem;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 4rem;
+align-items: end;
+min-height: 70vh;
+position: relative;
+}
+
+.hero-label {
+font-size: 0.7rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–clay);
+margin-bottom: 2rem;
+display: flex;
+align-items: center;
+gap: 1rem;
+}
+
+.hero-label::before {
+content: ‘’;
+width: 40px;
+height: 1px;
+background: var(–clay);
+}
+
+h1 {
+font-family: ‘Fraunces’, serif;
+font-weight: 300;
+font-size: clamp(3.5rem, 8vw, 7rem);
+line-height: 0.95;
+letter-spacing: -0.02em;
+color: var(–ink);
+}
+
+h1 em {
+font-style: italic;
+font-weight: 400;
+color: var(–clay);
+}
+
+.hero-meta {
+display: flex;
+flex-direction: column;
+gap: 1.5rem;
+padding-bottom: 1rem;
+}
+
+.hero-meta p {
+font-size: 1rem;
+color: var(–ink-soft);
+max-width: 360px;
+line-height: 1.7;
+}
+
+.hero-stats {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 1.5rem;
+padding-top: 2rem;
+border-top: 1px solid var(–mist);
+}
+
+.stat-num {
+font-family: ‘Fraunces’, serif;
+font-size: 2rem;
+font-weight: 400;
+color: var(–ink);
+display: block;
+}
+
+.stat-label {
+font-size: 0.7rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–ink-soft);
+margin-top: 0.25rem;
+}
+
+/* Filter bar */
+.filter-section {
+padding: 3rem 3rem 2rem;
+border-top: 1px solid var(–mist);
+border-bottom: 1px solid var(–mist);
+background: rgba(232, 223, 208, 0.3);
+}
+
+.filter-header {
+display: flex;
+justify-content: space-between;
+align-items: baseline;
+margin-bottom: 2rem;
+}
+
+.filter-header h2 {
+font-family: ‘Fraunces’, serif;
+font-weight: 400;
+font-size: 1.5rem;
+font-style: italic;
+}
+
+.filter-count {
+font-size: 0.75rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–ink-soft);
+}
+
+.filters {
+display: flex;
+gap: 0.75rem;
+flex-wrap: wrap;
+}
+
+.filter-chip {
+padding: 0.65rem 1.25rem;
+border: 1px solid var(–ink-soft);
+background: transparent;
+font-family: ‘Inter’, sans-serif;
+font-size: 0.75rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(–ink-soft);
+cursor: pointer;
+transition: all 0.3s ease;
+border-radius: 50px;
+}
+
+.filter-chip:hover { background: var(–ink); color: var(–bone); }
+
+.filter-chip.active {
+background: var(–ink);
+color: var(–bone);
+border-color: var(–ink);
+}
+
+/* Hotels grid */
+.hotels {
+padding: 4rem 3rem;
+}
+
+.hotel-card {
+display: grid;
+grid-template-columns: 80px 1.2fr 1fr 200px;
+gap: 2rem;
+padding: 2.5rem 0;
+border-bottom: 1px solid var(–mist);
+align-items: start;
+transition: background 0.4s ease;
+cursor: pointer;
+position: relative;
+}
+
+.hotel-card:hover {
+background: rgba(232, 223, 208, 0.4);
+margin: 0 -2rem;
+padding: 2.5rem 2rem;
+}
+
+.hotel-rank {
+font-family: ‘Fraunces’, serif;
+font-size: 2.5rem;
+font-weight: 300;
+color: var(–clay);
+line-height: 1;
+}
+
+.hotel-rank::before {
+content: ‘№’;
+font-size: 0.7rem;
+letter-spacing: 0.2em;
+color: var(–ink-soft);
+display: block;
+margin-bottom: 0.25rem;
+font-family: ‘Inter’, sans-serif;
+}
+
+.hotel-info h3 {
+font-family: ‘Fraunces’, serif;
+font-weight: 400;
+font-size: 1.75rem;
+line-height: 1.1;
+margin-bottom: 0.5rem;
+color: var(–ink);
+}
+
+.hotel-location {
+font-size: 0.75rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–ink-soft);
+margin-bottom: 1rem;
+}
+
+.hotel-tags {
+display: flex;
+gap: 0.5rem;
+flex-wrap: wrap;
+}
+
+.tag {
+font-size: 0.65rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+padding: 0.25rem 0.6rem;
+background: var(–sand);
+color: var(–ink-soft);
+border-radius: 2px;
+}
+
+.hotel-desc {
+font-size: 0.9rem;
+color: var(–ink-soft);
+line-height: 1.7;
+font-style: italic;
+font-family: ‘Fraunces’, serif;
+font-weight: 300;
+}
+
+.hotel-details {
+text-align: right;
+}
+
+.hotel-price {
+font-family: ‘Fraunces’, serif;
+font-size: 1.75rem;
+font-weight: 400;
+color: var(–ink);
+line-height: 1;
+}
+
+.price-unit {
+display: block;
+font-family: ‘Inter’, sans-serif;
+font-size: 0.65rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–ink-soft);
+margin-top: 0.35rem;
+font-weight: 400;
+}
+
+.rating {
+margin-top: 1rem;
+display: flex;
+justify-content: flex-end;
+align-items: center;
+gap: 0.5rem;
+}
+
+.rating-score {
+font-family: ‘Fraunces’, serif;
+font-size: 1.1rem;
+font-weight: 500;
+color: var(–gold);
+}
+
+.rating-stars {
+color: var(–gold);
+font-size: 0.75rem;
+letter-spacing: 0.1em;
+}
+
+.view-detail {
+margin-top: 1rem;
+font-size: 0.7rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–ink);
+text-decoration: none;
+display: inline-block;
+border-bottom: 1px solid var(–ink);
+padding-bottom: 2px;
+transition: all 0.3s ease;
+}
+
+.view-detail:hover { color: var(–clay); border-color: var(–clay); }
+
+/* Footer */
+footer {
+padding: 5rem 3rem 3rem;
+border-top: 1px solid var(–mist);
+background: var(–ink);
+color: var(–bone);
+margin-top: 4rem;
+}
+
+.footer-grid {
+display: grid;
+grid-template-columns: 2fr 1fr 1fr;
+gap: 4rem;
+margin-bottom: 3rem;
+}
+
+footer h4 {
+font-family: ‘Fraunces’, serif;
+font-weight: 300;
+font-size: 2.5rem;
+font-style: italic;
+line-height: 1.1;
+margin-bottom: 1rem;
+}
+
+footer h4 em { color: var(–gold); }
+
+footer p {
+font-size: 0.9rem;
+opacity: 0.7;
+max-width: 400px;
+line-height: 1.7;
+}
+
+.footer-col h5 {
+font-size: 0.7rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+opacity: 0.6;
+margin-bottom: 1rem;
+font-weight: 400;
+}
+
+.footer-col ul { list-style: none; }
+
+.footer-col li {
+font-size: 0.85rem;
+margin-bottom: 0.5rem;
+opacity: 0.85;
+}
+
+.footer-bottom {
+padding-top: 2rem;
+border-top: 1px solid rgba(244, 239, 230, 0.1);
+display: flex;
+justify-content: space-between;
+font-size: 0.7rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+opacity: 0.5;
+}
+
+/* Animations */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.hero-label { animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: 0.1s; }
+h1 { animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: 0.2s; }
+.hero-meta { animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: 0.4s; }
+
+.hotel-card {
+animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+.topbar { padding: 1rem 1.5rem; }
+.topbar nav { display: none; }
+.hero { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 2rem; }
+.hero-stats { grid-template-columns: 1fr; gap: 1rem; }
+.filter-section { padding: 2rem 1.5rem; }
+.hotels { padding: 2rem 1.5rem; }
+.hotel-card {
+grid-template-columns: 50px 1fr;
+gap: 1rem;
+padding: 2rem 0;
+}
+.hotel-rank { font-size: 1.75rem; }
+.hotel-info { grid-column: 2; }
+.hotel-desc { grid-column: 1 / -1; }
+.hotel-details { grid-column: 1 / -1; text-align: left; }
+.rating { justify-content: flex-start; }
+.hotel-card:hover { margin: 0; padding: 2rem 0; }
+.footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+footer { padding: 3rem 1.5rem 2rem; }
+.footer-bottom { flex-direction: column; gap: 1rem; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Top bar -->
+
+  <div class="topbar">
+    <div class="mark">Milagres <span>Collection</span></div>
+    <nav>
+      <span>Curadoria</span>
+      <span>Pousadas</span>
+      <span>Roteiros</span>
+      <span>Contato</span>
+    </nav>
+    <div>AL · Brasil</div>
+  </div>
+
+  <!-- Hero -->
+
+  <section class="hero">
+    <div>
+      <div class="hero-label">Costa dos Corais · Alagoas</div>
+      <h1>Dez refúgios,<br>um único <em>paraíso</em>.</h1>
+    </div>
+    <div class="hero-meta">
+      <p>Uma curadoria editorial das pousadas mais extraordinárias de São Miguel dos Milagres — piscinas naturais, areia farinha e o luxo discreto do litoral norte alagoano.</p>
+      <div class="hero-stats">
+        <div>
+          <span class="stat-num">10</span>
+          <span class="stat-label">Selecionados</span>
+        </div>
+        <div>
+          <span class="stat-num">9.6</span>
+          <span class="stat-label">Nota média</span>
+        </div>
+        <div>
+          <span class="stat-num">28km</span>
+          <span class="stat-label">De litoral</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filters -->
+
+  <section class="filter-section">
+    <div class="filter-header">
+      <h2>Filtrar por experiência</h2>
+      <span class="filter-count" id="count">10 pousadas</span>
+    </div>
+    <div class="filters">
+      <button class="filter-chip active" data-filter="all">Todas</button>
+      <button class="filter-chip" data-filter="beachfront">Pé na areia</button>
+      <button class="filter-chip" data-filter="spa">Spa & Wellness</button>
+      <button class="filter-chip" data-filter="gourmet">Gastronomia</button>
+      <button class="filter-chip" data-filter="romantic">Romântico</button>
+      <button class="filter-chip" data-filter="family">Família</button>
+      <button class="filter-chip" data-filter="adults">Adults only</button>
+    </div>
+  </section>
+
+  <!-- Hotels -->
+
+  <section class="hotels" id="hotelsGrid">
+    <!-- injected by JS -->
+  </section>
+
+  <!-- Footer -->
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Até a próxima <em>maré</em>.</h4>
+        <p>Uma seleção independente das melhores hospedagens no litoral norte de Alagoas. Sem patrocínios, sem comissões ocultas — apenas curadoria honesta.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Explorar</h5>
+        <ul>
+          <li>Piscinas Naturais</li>
+          <li>Praia do Toque</li>
+          <li>Praia do Patacho</li>
+          <li>Ilha da Croa</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Guias</h5>
+        <ul>
+          <li>Melhor época</li>
+          <li>Como chegar</li>
+          <li>Passeios de jangada</li>
+          <li>Gastronomia local</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Milagres Collection</span>
+      <span>Curadoria editorial · Alagoas, Brasil</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  const hotels = [
+    {
+      rank: 1,
+      name: "Pousada do Toque",
+      location: "Praia do Toque",
+      price: "R$ 2.890",
+      rating: 9.8,
+      tags: ["beachfront", "adults", "spa"],
+      tagLabels: ["Pé na areia", "Adults only", "Spa"],
+      desc: "Bangalôs de madeira escondidos entre coqueiros, com piscina de borda infinita debruçada sobre o mar. O clássico que define o padrão de luxo na Costa dos Corais."
+    },
+    {
+      rank: 2,
+      name: "Pousada Xué",
+      location: "Praia do Patacho",
+      price: "R$ 2.450",
+      rating: 9.7,
+      tags: ["beachfront", "gourmet", "romantic"],
+      tagLabels: ["Pé na areia", "Gastronomia", "Romântico"],
+      desc: "Arquitetura orgânica integrada à vegetação nativa. Culinária autoral do chef residente usando pescados locais e ervas do jardim próprio."
+    },
+    {
+      rank: 3,
+      name: "Patacho Eco Resort",
+      location: "Praia do Patacho",
+      price: "R$ 2.180",
+      rating: 9.6,
+      tags: ["beachfront", "family", "spa"],
+      tagLabels: ["Pé na areia", "Família", "Spa"],
+      desc: "Resort de baixo impacto com 18 suítes de frente para o mar. Kids club discreto, spa sensorial e acesso direto à piscina natural de Tatuamunha."
+    },
+    {
+      rank: 4,
+      name: "Kenoa Exclusive",
+      location: "Barra de São Miguel (acesso)",
+      price: "R$ 3.200",
+      rating: 9.8,
+      tags: ["spa", "gourmet", "adults", "romantic"],
+      tagLabels: ["Spa", "Gastronomia", "Adults only"],
+      desc: "Membro Relais & Châteaux. Suítes com piscinas privativas, spa premiado e restaurante com estrela. O mais condecorado do litoral alagoano."
+    },
+    {
+      rank: 5,
+      name: "Pousada Côté Sud",
+      location: "Porto de Pedras",
+      price: "R$ 1.980",
+      rating: 9.5,
+      tags: ["beachfront", "romantic", "gourmet"],
+      tagLabels: ["Pé na areia", "Romântico", "Gastronomia"],
+      desc: "Toque provençal em meio aos coqueirais. Chef francês, adega curada e atmosfera de casa de amigos. Intimista, com apenas 12 acomodações."
+    },
+    {
+      rank: 6,
+      name: "Pousada Villa Mana",
+      location: "Praia do Toque",
+      price: "R$ 1.850",
+      rating: 9.4,
+      tags: ["beachfront", "family"],
+      tagLabels: ["Pé na areia", "Família"],
+      desc: "Bangalôs espaçosos ao redor de um jardim tropical. Estrutura completa para famílias sem abrir mão da elegância. Café da manhã servido à beira da piscina."
+    },
+    {
+      rank: 7,
+      name: "Villa Guajiru",
+      location: "Praia do Patacho",
+      price: "R$ 1.720",
+      rating: 9.4,
+      tags: ["beachfront", "romantic", "adults"],
+      tagLabels: ["Pé na areia", "Romântico", "Adults only"],
+      desc: "Boutique de oito suítes com decoração autoral. Rede sobre o mar, jantares à luz de velas e um dos pores-do-sol mais fotografados do litoral."
+    },
+    {
+      rank: 8,
+      name: "Pousada Lagoa do Pau",
+      location: "Praia do Marceneiro",
+      price: "R$ 1.480",
+      rating: 9.3,
+      tags: ["beachfront", "family", "gourmet"],
+      tagLabels: ["Pé na areia", "Família", "Gastronomia"],
+      desc: "Um segredo bem guardado entre a lagoa e o mar. Culinária nordestina reinterpretada e trilhas ecológicas saindo da própria pousada."
+    },
+    {
+      rank: 9,
+      name: "Pousada do Patacho",
+      location: "Praia do Patacho",
+      price: "R$ 1.350",
+      rating: 9.2,
+      tags: ["beachfront", "family"],
+      tagLabels: ["Pé na areia", "Família"],
+      desc: "Clássica entre os viajantes que retornam há anos. Atendimento familiar, quartos amplos e localização privilegiada próxima às piscinas naturais."
+    },
+    {
+      rank: 10,
+      name: "Pousada Paraíso dos Milagres",
+      location: "Centro de São Miguel",
+      price: "R$ 1.190",
+      rating: 9.1,
+      tags: ["gourmet", "romantic"],
+      tagLabels: ["Gastronomia", "Romântico"],
+      desc: "Charme colonial na praça principal. A cinco minutos do mar, com o melhor restaurante de frutos do mar da região e adega com rótulos do Vale do São Francisco."
+    }
+  ];
+
+  const grid = document.getElementById('hotelsGrid');
+  const countEl = document.getElementById('count');
+
+  function renderHotels(filter = 'all') {
+    const filtered = filter === 'all'
+      ? hotels
+      : hotels.filter(h => h.tags.includes(filter));
+
+    grid.innerHTML = filtered.map((h, i) => `
+      <article class="hotel-card" style="animation-delay: ${i * 0.08}s">
+        <div class="hotel-rank">${String(h.rank).padStart(2, '0')}</div>
+        <div class="hotel-info">
+          <h3>${h.name}</h3>
+          <div class="hotel-location">${h.location}</div>
+          <div class="hotel-tags">
+            ${h.tagLabels.map(t => `<span class="tag">${t}</span>`).join('')}
+          </div>
+        </div>
+        <div class="hotel-desc">"${h.desc}"</div>
+        <div class="hotel-details">
+          <div class="hotel-price">${h.price}<span class="price-unit">por noite · casal</span></div>
+          <div class="rating">
+            <span class="rating-stars">★★★★★</span>
+            <span class="rating-score">${h.rating}</span>
+          </div>
+          <a href="#" class="view-detail">Ver detalhes →</a>
+        </div>
+      </article>
+    `).join('');
+
+    countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'pousada' : 'pousadas'}`;
+  }
+
+  renderHotels();
+
+  document.querySelectorAll('.filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      renderHotels(chip.dataset.filter);
+    });
+  });
+</script>
+
+</body>
+</html>
